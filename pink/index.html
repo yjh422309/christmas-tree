@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>来给我的圣诞树挂个祝福吧</title>
+<meta name="description" content="扫码给杨嘉航的粉色圣诞树挂一个祝福，平安夜一起拆开。">
+<meta property="og:title" content="来给我的圣诞树挂个祝福吧">
+<meta property="og:description" content="给粉色圣诞树挂个祝福，平安夜 20:00 一起拆开。">
+<meta property="og:image" content="https://rjjeptatfdnnddprkfdx.supabase.co/storage/v1/object/public/tree-photos/pink-tree/tree.jpg">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:#1b1b4d;color:#fff}
+.wrap{max-width:480px;margin:0 auto;position:relative;background:linear-gradient(#191952,#6b3a7d 55%,#e8eefc)}
+.hero{position:relative}
+.hero img.bg{width:100%;display:block}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(rgba(15,15,60,.25),transparent 35%,transparent 78%,rgba(240,244,255,.9))}
+.top{position:absolute;top:0;left:0;right:0;padding:26px 20px;text-align:center;text-shadow:0 2px 14px rgba(0,0,40,.55)}
+.owner{display:inline-block;background:rgba(20,20,70,.45);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 16px;font-size:14px;backdrop-filter:blur(4px)}
+h1{font-size:34px;line-height:1.25;margin-top:16px;letter-spacing:1px}
+h1 .gold{color:#ffd76e}
+.pill{display:inline-block;margin-top:14px;background:rgba(20,20,70,.5);border-radius:999px;padding:8px 18px;font-size:15px}
+#ornaments{position:absolute;inset:0;pointer-events:none}
+.orn{position:absolute;width:34px;height:34px;border-radius:50%;pointer-events:auto;cursor:pointer;
+ display:flex;align-items:center;justify-content:center;font-size:16px;
+ background:radial-gradient(circle at 32% 28%,#fff8,#0000 45%),var(--c);
+ box-shadow:0 3px 10px rgba(0,0,0,.35),inset 0 -4px 8px rgba(0,0,0,.2);
+ animation:sway 3s ease-in-out infinite alternate;transform-origin:top center}
+.orn:before{content:"";position:absolute;top:-9px;left:50%;width:2px;height:9px;background:rgba(255,255,255,.8)}
+@keyframes sway{from{rotate:-4deg}to{rotate:4deg}}
+.plus{position:absolute;left:38%;top:44%;width:44px;height:44px;border:2px dashed rgba(255,255,255,.9);border-radius:50%;
+ display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;cursor:pointer;pointer-events:auto;
+ background:rgba(255,120,170,.25);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,180,210,.7)}100%{box-shadow:0 0 0 16px rgba(255,180,210,0)}}
+.count{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:#5a3a6b;font-size:14px;font-weight:600}
+.card{background:#fffaf0;color:#4a2c4a;border-radius:24px;margin:-6px 16px 0;padding:20px;position:relative;z-index:2;box-shadow:0 12px 34px rgba(40,10,70,.35)}
+.card h2{font-size:19px;margin-bottom:12px}
+input,textarea{width:100%;border:1.5px solid #f0c9d8;border-radius:14px;padding:12px 14px;font-size:16px;margin-bottom:10px;background:#fff;color:#333;font-family:inherit}
+textarea{height:86px;resize:none}
+button{width:100%;border:0;border-radius:999px;padding:14px;font-size:17px;font-weight:700;color:#fff;cursor:pointer;
+ background:linear-gradient(90deg,#ff5f9e,#ff8a5c);box-shadow:0 6px 18px rgba(255,95,158,.45)}
+button:disabled{opacity:.6}
+.ghost{background:#fff;color:#d14d85;border:1.5px solid #f0c9d8;box-shadow:none;margin-top:10px;font-size:15px;padding:11px}
+.list{padding:22px 16px 40px}
+.list h2{color:#4a2c4a;text-align:center;font-size:19px;margin-bottom:14px}
+.msg{background:rgba(255,255,255,.92);color:#4a2c4a;border-radius:18px;padding:14px 16px;margin-bottom:12px;box-shadow:0 6px 18px rgba(40,10,70,.15)}
+.msg b{color:#d14d85}.msg small{color:#999;margin-left:6px}.msg p{margin-top:6px;line-height:1.55;word-break:break-word}
+.empty{text-align:center;color:#7a5a80;padding:10px}
+#toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(80px);background:rgba(30,20,60,.92);color:#fff;
+ padding:12px 22px;border-radius:999px;font-size:15px;transition:.3s;z-index:9;white-space:nowrap}
+#toast.show{transform:translateX(-50%)}
+.snow{position:fixed;top:-10px;color:#fff;pointer-events:none;z-index:5;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <img class="bg" src="https://rjjeptatfdnnddprkfdx.supabase.co/storage/v1/object/public/tree-photos/pink-tree/tree.jpg" alt="粉色圣诞树">
+    <div class="shade"></div>
+    <div class="top">
+      <span class="owner">🎄 杨嘉航的圣诞树</span>
+      <h1>来给我的圣诞树<br>挂个<span class="gold">祝福</span>吧</h1>
+      <span class="pill">🔒 平安夜 20:00 一起拆开</span>
+    </div>
+    <div id="ornaments"><div class="plus" id="plus" title="挂祝福">＋</div></div>
+    <div class="count" id="count">正在数祝福…</div>
+  </div>
+
+  <div class="card" id="form">
+    <h2>✉️ 写下你的祝福，挂到树上</h2>
+    <input id="name" maxlength="20" placeholder="你的名字（可以不写）">
+    <textarea id="msg" maxlength="200" placeholder="写一句祝福吧，比如：圣诞快乐，天天开心！"></textarea>
+    <button id="send">挂到圣诞树上 🎄</button>
+    <button class="ghost" id="share">复制链接，分享给朋友</button>
+  </div>
+
+  <div class="list">
+    <h2>🎁 树上的祝福</h2>
+    <div id="msgs"><p class="empty">加载中…</p></div>
+  </div>
+</div>
+<div id="toast"></div>
+<script>
+const SB_URL='https://rjjeptatfdnnddprkfdx.supabase.co',
+SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJqamVwdGF0ZmRubmRkcHJrZmR4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczMjE2NTYsImV4cCI6MjExMjg5NzY1Nn0.oV9tPe3ab-7cet3QROK5Wv0emRZKR0K3SsPeLPPHp-4',
+BUCKET='tree-photos',PREFIX='pink-tree/messages/';
+const H={'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2600)}
+const COLORS=['#ff5f9e','#ffd76e','#7ec8ff','#b388ff','#ff8a5c','#6fe3b4'];
+/* ornament spots on the pink tree (percent of hero) */
+const SPOTS=[[50,40],[42,47],[58,47],[36,55],[50,54],[64,55],[30,63],[44,63],[57,63],[70,63],[38,71],[52,71],[64,71],[46,46],[55,59],[40,59],[60,68],[34,68]];
+async function load(){
+  try{
+    const r=await fetch(`${SB_URL}/storage/v1/object/list/${BUCKET}`,{method:'POST',
+      headers:{...H,'Content-Type':'application/json'},
+      body:JSON.stringify({prefix:PREFIX,limit:100,sortBy:{column:'created_at',order:'desc'}})});
+    if(!r.ok)throw 0;
+    const files=(await r.json()).filter(f=>f.id);
+    const items=(await Promise.all(files.map(async f=>{
+      try{return await(await fetch(`${SB_URL}/storage/v1/object/public/${BUCKET}/${PREFIX}${f.name}`)).json()}catch(e){return null}
+    }))).filter(Boolean);
+    $('count').textContent=items.length?`已经挂了 ${items.length} 个祝福啦 🎁`:'还没有祝福，来挂第一个吧';
+    $('msgs').innerHTML=items.length?items.map(c=>
+      `<div class="msg"><b>${esc(c.name||'一位朋友')}</b><small>${esc(c.date||'')}</small><p>${esc(c.msg||'')}</p></div>`).join('')
+      :'<p class="empty">树上还空空的，写下第一个祝福吧 ✉️</p>';
+    const box=$('ornaments');box.querySelectorAll('.orn').forEach(e=>e.remove());
+    items.slice(0,SPOTS.length).forEach((c,i)=>{
+      const d=document.createElement('div');d.className='orn';d.textContent='🎁';
+      d.style.left=`calc(${SPOTS[i][0]}% - 17px)`;d.style.top=`${SPOTS[i][1]}%`;
+      d.style.setProperty('--c',COLORS[i%COLORS.length]);d.style.animationDelay=(i*.23)+'s';
+      d.onclick=()=>toast(`${c.name||'一位朋友'}：${(c.msg||'').slice(0,30)}`);
+      box.appendChild(d);
+    });
+  }catch(e){$('msgs').innerHTML='<p class="empty">云端暂时连不上，刷新再试试</p>';$('count').textContent=''}
+}
+$('send').onclick=async()=>{
+  const msg=$('msg').value.trim();if(!msg){toast('先写一句祝福吧 ✍️');return}
+  const name=$('name').value.trim()||'一位朋友';
+  const btn=$('send');btn.disabled=true;btn.textContent='正在挂到树上…';
+  try{
+    const d=new Date(),date=`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+    const file=PREFIX+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.json';
+    const r=await fetch(`${SB_URL}/storage/v1/object/${BUCKET}/${file}`,{method:'POST',
+      headers:{...H,'Content-Type':'application/json','x-upsert':'false'},
+      body:JSON.stringify({name,msg,date})});
+    if(!r.ok)throw 0;
+    $('msg').value='';toast('祝福挂上啦 🎄 平安夜一起拆');
+    await load();window.scrollTo({top:0,behavior:'smooth'});
+  }catch(e){toast('发送失败，检查网络再试')}
+  btn.disabled=false;btn.textContent='挂到圣诞树上 🎄';
+};
+$('plus').onclick=()=>{$('form').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('msg').focus(),500)};
+$('share').onclick=async()=>{
+  const url=location.href;
+  if(navigator.share){try{await navigator.share({title:'来给我的圣诞树挂个祝福吧',url});return}catch(e){}}
+  try{await navigator.clipboard.writeText(url);toast('链接复制好啦，发给朋友吧 🔗')}
+  catch(e){toast(url)}
+};
+for(let i=0;i<26;i++){const s=document.createElement('div');s.className='snow';s.textContent='❄';
+  s.style.left=Math.random()*100+'vw';s.style.fontSize=(9+Math.random()*13)+'px';
+  s.style.opacity=.35+Math.random()*.6;s.style.animationDuration=(7+Math.random()*8)+'s';
+  s.style.animationDelay=(-Math.random()*10)+'s';document.body.appendChild(s)}
+load();
+</script>
+</body>
+</html>
